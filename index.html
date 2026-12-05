@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校園活動報名系統</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">校</div>
+    <div>
+      <div class="brand-title">校園活動報名系統</div>
+      <div class="brand-subtitle">CAMPUS ACTIVITY REGISTRATION</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">STUDENT SERVICES</p>
+      <h1>活動報名</h1>
+      <p>填寫基本資料並選擇想參加的活動，完成報名確認。</p>
+    </section>
+
+    <nav class="steps" aria-label="報名步驟">
+      <div class="step active" data-step="1"><span>1</span><b>基本資料</b></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="2"><span>2</span><b>活動選擇</b></div>
+      <div class="step-line"></div>
+      <div class="step" data-step="3"><span>3</span><b>確認報名</b></div>
+    </nav>
+
+    <section class="panel">
+      <form id="registrationForm" novalidate>
+        <div class="form-step visible" id="step1">
+          <div class="panel-heading">
+            <div>
+              <h2>基本資料</h2>
+              <p>請填寫報名學生的基本資訊。</p>
+            </div>
+            <span class="required-note">* 必填欄位</span>
+          </div>
+
+          <label for="studentName">學生姓名 <span>*</span></label>
+          <input id="studentName" type="text" placeholder="請輸入姓名" autocomplete="name">
+          <div class="field-hint">請輸入完整姓名，不可空白。</div>
+
+          <div class="two-col">
+            <div>
+              <label for="grade">目前年級 <span>*</span></label>
+              <select id="grade">
+                <option value="">請選擇年級</option>
+                <option value="1">一年級</option>
+                <option value="2">二年級</option>
+                <option value="3">三年級</option>
+                <option value="4">四年級</option>
+              </select>
+            </div>
+            <div>
+              <label for="score">目前平均成績 <span>*</span></label>
+              <div class="input-suffix">
+                <input id="score" type="number" min="0" max="100" placeholder="0–100">
+                <span>分</span>
+              </div>
+            </div>
+          </div>
+          <div class="notice">年級與成績將用於計算報名折扣。</div>
+          <p class="error" id="error1" role="alert"></p>
+          <div class="actions right">
+            <button type="button" class="primary" id="toStep2">下一步：選擇活動</button>
+          </div>
+        </div>
+
+        <div class="form-step" id="step2">
+          <div class="panel-heading">
+            <div>
+              <h2>選擇活動</h2>
+              <p>請選擇一項想參加的校園活動。</p>
+            </div>
+          </div>
+
+          <div class="activity-options">
+            <label class="activity-card">
+              <input type="radio" name="activity" value="soccer">
+              <span class="activity-icon">⚽</span>
+              <span class="activity-info"><b>足球</b><small>團體報名・每位隊員 100 元</small></span>
+              <span class="radio-dot"></span>
+            </label>
+            <label class="activity-card">
+              <input type="radio" name="activity" value="tennis">
+              <span class="activity-icon">🎾</span>
+              <span class="activity-info"><b>網球</b><small>單打 150 元・雙打 250 元</small></span>
+              <span class="radio-dot"></span>
+            </label>
+            <label class="activity-card">
+              <input type="radio" name="activity" value="golf">
+              <span class="activity-icon">⛳</span>
+              <span class="activity-info"><b>高爾夫</b><small>依選擇場次收費</small></span>
+              <span class="radio-dot"></span>
+            </label>
+          </div>
+
+          <div id="soccerFields" class="activity-fields hidden">
+            <h3>足球團體資料</h3>
+            <p class="field-hint">報名條件：至少需要 5 位隊員。</p>
+            <label for="teamName">隊伍名稱 <span>*</span></label>
+            <input id="teamName" type="text" placeholder="請輸入隊伍名稱">
+            <label for="memberCount">隊員人數 <span>*</span></label>
+            <select id="memberCount">
+              <option value="">請選擇人數</option>
+              <option value="1">1 位</option><option value="2">2 位</option>
+              <option value="3">3 位</option><option value="4">4 位</option>
+              <option value="5">5 位</option><option value="6">6 位</option>
+              <option value="7">7 位</option><option value="8">8 位</option>
+              <option value="9">9 位</option><option value="10">10 位</option>
+              <option value="11">11 位</option><option value="12">12 位</option>
+              <option value="13">13 位</option><option value="14">14 位</option>
+              <option value="15">15 位</option><option value="16">16 位</option>
+              <option value="17">17 位</option><option value="18">18 位</option>
+              <option value="19">19 位</option><option value="20">20 位</option>
+              <option value="21">21 位</option><option value="22">22 位</option>
+              <option value="23">23 位</option><option value="24">24 位</option>
+              <option value="25">25 位</option><option value="26">26 位</option>
+              <option value="27">27 位</option><option value="28">28 位</option>
+              <option value="29">29 位</option><option value="30">30 位</option>
+              <option value="31">31 位</option><option value="32">32 位</option>
+              <option value="33">33 位</option><option value="34">34 位</option>
+              <option value="35">35 位</option><option value="36">36 位</option>
+              <option value="37">37 位</option><option value="38">38 位</option>
+              <option value="39">39 位</option><option value="40">40 位</option>
+              <option value="41">41 位</option><option value="42">42 位</option>
+              <option value="43">43 位</option><option value="44">44 位</option>
+              <option value="45">45 位</option><option value="46">46 位</option>
+              <option value="47">47 位</option><option value="48">48 位</option>
+              <option value="49">49 位</option><option value="50">50 位</option>
+            </select>
+            <div id="memberInputs" class="member-grid"></div>
+          </div>
+
+          <div id="tennisFields" class="activity-fields hidden">
+            <h3>網球報名方式</h3>
+            <div class="choice-row">
+              <label class="choice"><input type="radio" name="tennisType" value="1"> 單打（150 元）</label>
+              <label class="choice"><input type="radio" name="tennisType" value="2"> 雙打（250 元）</label>
+            </div>
+            <div id="partnerWrap" class="hidden">
+              <label for="partner">搭檔姓名 <span>*</span></label>
+              <input id="partner" type="text" placeholder="請輸入搭檔姓名">
+            </div>
+          </div>
+
+          <div id="golfFields" class="activity-fields hidden">
+            <h3>高爾夫練習場次</h3>
+            <div class="choice-row vertical">
+              <label class="choice"><input type="radio" name="golfSession" value="1"> 早上場（200 元）</label>
+              <label class="choice"><input type="radio" name="golfSession" value="2"> 下午場（250 元）</label>
+              <label class="choice"><input type="radio" name="golfSession" value="3"> 晚上場（300 元）</label>
+            </div>
+          </div>
+
+          <p class="error" id="error2" role="alert"></p>
+          <div class="actions between">
+            <button type="button" class="secondary" id="backTo1">上一步</button>
+            <button type="button" class="primary" id="toStep3">下一步：確認資料</button>
+          </div>
+        </div>
+
+        <div class="form-step" id="step3">
+          <div class="panel-heading">
+            <div>
+              <h2>確認報名資料</h2>
+              <p>請確認以下資料與費用，確認後即可完成報名。</p>
+            </div>
+          </div>
+          <div id="summary"></div>
+          <div class="notice">此頁面為課程展示用系統，按下完成報名後會顯示報名結果，不會送出至學校正式資料庫。</div>
+          <p class="error" id="error3" role="alert"></p>
+          <div class="actions between">
+            <button type="button" class="secondary" id="backTo2">上一步</button>
+            <button type="button" class="primary" id="submitRegistration">確認並完成報名</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="success" class="success hidden">
+        <div class="success-icon">✓</div>
+        <h2>報名完成</h2>
+        <p id="successText"></p>
+        <div id="successDetails"></div>
+        <button type="button" class="primary" id="restart">返回首頁</button>
+      </div>
+    </section>
+    <footer>校園活動報名系統 <span>課程專題展示</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
