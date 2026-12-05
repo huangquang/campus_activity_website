@@ -126,12 +126,126 @@ function renderSummary() {
       <div class="fee-total"><span>折扣後費用</span><strong>${money(r.finalFee)}</strong></div>
     </div>`;
 }
-$("submitRegistration").addEventListener("click", () => {
-  $("registrationForm").classList.add("hidden");
-  $("success").classList.remove("hidden");
-  $("successText").textContent = `${registration.name}，你已完成${registration.activityName}活動報名。`;
-  $("successDetails").innerHTML = `<div class="summary-card"><div class="summary-title">報名結果</div>${row("活動", registration.activityName)}${row("折扣後費用", money(registration.finalFee))}</div>`;
-  document.querySelectorAll(".step").forEach(el => {el.classList.remove("active"); el.classList.add("done");});
-  window.scrollTo({top:0,behavior:"smooth"});
+
+$("submitRegistration").addEventListener("click", async () => {
+  const button = $("submitRegistration");
+
+  // 避免重複送出
+  button.disabled = true;
+  button.textContent = "報名處理中...";
+
+  try {
+    // 整理要傳給 Python 的資料
+    const data = {
+      name: registration.name,
+      grade: registration.grade,
+      score: registration.score,
+      choice: {
+        soccer: 1,
+        tennis: 2,
+        golf: 3
+      }[registration.activity]
+    };
+
+    // 依照活動種類加入額外資料
+    if (registration.activity === "soccer") {
+      data.team_name = registration.detail.team;
+      data.number = registration.detail.members.length;
+      data.members = registration.detail.members;
+
+    } else if (registration.activity === "tennis") {
+      data.type = registration.detail.type === "單打" ? 1 : 2;
+
+      if (data.type === 2) {
+        data.partner = registration.detail.partner;
+      }
+
+    } else if (registration.activity === "golf") {
+      data.session = {
+        "早上場": 1,
+        "下午場": 2,
+        "晚上場": 3
+      }[registration.detail.session];
+    }
+
+    // 傳送資料給 Python 後端
+    const response = await fetch(
+      "http://localhost:8000/register",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "報名失敗");
+    }
+
+    // 使用 C++ 回傳的計算結果
+    registration.baseFee = result.original_fee;
+    registration.gd = result.grade_discount / 100;
+    registration.sd = result.score_discount / 100;
+    registration.finalFee = result.final_fee;
+
+    // 顯示報名成功
+    $("registrationForm").classList.add("hidden");
+    $("success").classList.remove("hidden");
+
+    $("successText").textContent =
+      `${result.name}，你已完成${result.activity}活動報名。`;
+
+    let details = `
+      <div class="summary-card">
+        <div class="summary-title">C++ 報名結果</div>
+        ${row("活動", result.activity)}
+        ${row("學生姓名", result.name)}
+        ${row("原始費用", money(result.original_fee))}
+        ${row("年級折扣", result.grade_discount + "%")}
+        ${row("成績折扣", result.score_discount + "%")}
+        ${row("折扣後費用", money(result.final_fee))}
+    `;
+
+    if (result.team_name) {
+      details += row("隊伍名稱", result.team_name);
+      details += row("隊員名單", result.members.join("、"));
+    }
+
+    if (result.type) {
+      details += row("報名方式", result.type);
+
+      if (result.partner) {
+        details += row("搭檔姓名", result.partner);
+      }
+    }
+
+    if (result.session) {
+      details += row("練習場次", result.session);
+    }
+
+    details += "</div>";
+
+    $("successDetails").innerHTML = details;
+
+    document.querySelectorAll(".step").forEach(el => {
+      el.classList.remove("active");
+      el.classList.add("done");
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+  } catch (error) {
+    $("error3").textContent =
+      "報名失敗：" + error.message +
+      "，請確認 Python 後端是否已啟動。";
+
+    button.disabled = false;
+    button.textContent = "確認並完成報名";
+  }
 });
+
 $("restart").addEventListener("click", () => window.location.reload());
